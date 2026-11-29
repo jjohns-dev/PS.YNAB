@@ -29,7 +29,7 @@ PS.YNAB/
 
 ## Build and CI
 
-The build is the shared harness in [`pwsh-module-ci`](https://github.com/jjohns-dev/pwsh-module-ci), pinned `@v2` in all three workflow callers. Its [consumer guide](https://github.com/jjohns-dev/pwsh-module-ci/blob/main/docs/consumer-guide.md) is authoritative for the layout the harness expects, test selection, dependency resolution and local runs.
+The build is the shared harness in [`pwsh-module-ci`](https://github.com/jjohns-dev/pwsh-module-ci), pinned `@v2` in all three workflow callers, except that `release.yml`'s two jobs pin `@v2.4.0` while its Gallery publish job is proven (pwsh-module-ci#98); they return to `@v2` once that tag moves. Its [consumer guide](https://github.com/jjohns-dev/pwsh-module-ci/blob/main/docs/consumer-guide.md) is authoritative for the layout the harness expects, test selection, dependency resolution and local runs.
 
 - `Build/build.ps1` is a byte-identical copy of that repo's `templates/Build/build.ps1`. Do not edit it; replace it with the template if the harness warns about drift.
 - Runtime module dependencies go in the manifest's `RequiredModules`. The harness installs each at its latest release unless the entry carries `RequiredVersion`.

@@ -41,10 +41,10 @@
 
 ## Releasing
 
-A release is cut by pushing a `vX.Y.Z` tag. The [release workflow](.github/workflows/release.yml) then builds and tests the tagged commit and publishes a GitHub release with notes generated from the merged PRs' labels and the module zip attached. Nothing is published to the PowerShell Gallery. On pull requests the same workflow runs as a dry run that skips only the publishing step.
+A release is cut by pushing a `vX.Y.Z` tag. The [release workflow](.github/workflows/release.yml) then builds and tests the tagged commit and publishes a GitHub release with notes generated from the merged PRs' labels and the module zip attached. A second job, `publish`, then publishes that zip to the PowerShell Gallery with the `PSGALLERY_API_KEY` repository secret, after checking the tag against the manifest and skipping a version the Gallery already has ([pwsh-module-ci consumer guide](https://github.com/jjohns-dev/pwsh-module-ci/blob/main/docs/consumer-guide.md#publishing-to-the-powershell-gallery)). On pull requests the release job runs as a dry run that skips only the GitHub release, and the publish job is skipped.
 
 1. **Label every PR** with one of the labels in [`.github/release.yml`](.github/release.yml), such as `enhancement`, `bug` or `documentation`, so the release notes group it. Unlabeled PRs fall under "Other Changes"; `ignore-for-release` leaves a PR out.
-2. **Set the version first.** `ModuleVersion` in [`PS.YNAB.psd1`](PS.YNAB.psd1) must equal the tag's version. Nothing checks this, and the zip is named from the manifest, so a mismatch ships a release and a zip with different versions. Bump it in a PR and merge that before tagging: major for breaking changes, minor for new functions, patch for fixes.
+2. **Set the version first.** `ModuleVersion` in [`PS.YNAB.psd1`](PS.YNAB.psd1) must equal the tag's version. The GitHub release doesn't check this, and the zip is named from the manifest, so a mismatch ships a release and a zip with different versions; the publish job then fails rather than upload it. Bump it in a PR and merge that before tagging: major for breaking changes, minor for new functions, patch for fixes.
 3. **Tag the merged commit on `main`** with a signed, annotated tag and push it:
 
    ```powershell
@@ -52,6 +52,8 @@ A release is cut by pushing a `vX.Y.Z` tag. The [release workflow](.github/workf
    git push origin v0.2.0
    ```
 
-4. **Watch the `release` run** for the tag and confirm the release page lists the notes and the `PS.YNAB-vX.Y.Z.zip` asset.
+4. **Watch the `release` run** for the tag and confirm the release page lists the notes and the `PS.YNAB-vX.Y.Z.zip` asset, and that the `publish` job uploaded the version to the [Gallery](https://www.powershellgallery.com/packages/PS.YNAB). If `publish` fails, fix the cause and re-run only that job, within 30 days of the run.
 
-Never move, delete or reuse a version tag. If a release is wrong, fix forward with a new patch version.
+Never move, delete or reuse a version tag. If a release is wrong, fix forward with a new patch version: a Gallery version can be unlisted but never deleted.
+
+**The Gallery API key** is scoped to `PS.YNAB` and expires; the Gallery emails its owner ten days before. Regenerate it, update the `PSGALLERY_API_KEY` repository secret (`gh secret set PSGALLERY_API_KEY`), and re-run the failed `publish` job.
