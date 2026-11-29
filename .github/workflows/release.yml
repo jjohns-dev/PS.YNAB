@@ -13,10 +13,20 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Both jobs pin v2.4.0 while it is proven here (pwsh-module-ci#98); they return to @v2 once v2 moves.
   release:
-    uses: jjohns-dev/pwsh-module-ci/.github/workflows/release.yml@v2
+    uses: jjohns-dev/pwsh-module-ci/.github/workflows/release.yml@v2.4.0
     with:
       artifact-name: ${{ github.event_name == 'pull_request' && 'PS.YNAB-dry-run' || format('PS.YNAB-{0}', github.ref_name) }}
       dry-run: ${{ github.event_name == 'pull_request' }}
     permissions:
       contents: write
+
+  # Publishes the zip on the tag's GitHub release to the PowerShell Gallery. Skipped on pull requests.
+  publish:
+    needs: release
+    uses: jjohns-dev/pwsh-module-ci/.github/workflows/publish-gallery.yml@v2.4.0
+    permissions:
+      contents: read
+    secrets:
+      PSGALLERY_API_KEY: ${{ secrets.PSGALLERY_API_KEY }}
