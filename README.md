@@ -17,7 +17,13 @@ A PowerShell module wrapping the [YNAB API](https://api.ynab.com). Its first con
 
 ## Install
 
-`PS.YNAB` is not published to the PowerShell Gallery. Install from a clone:
+From the [PowerShell Gallery](https://www.powershellgallery.com/packages/PS.YNAB), from version 0.3.1:
+
+```powershell
+Install-PSResource -Name PS.YNAB
+```
+
+Or from a clone:
 
 ```powershell
 git clone https://github.com/jjohns-dev/PS.YNAB.git
