@@ -33,7 +33,7 @@ The build is the shared harness in [`pwsh-module-ci`](https://github.com/jjohns-
 
 - `Build/build.ps1` is a byte-identical copy of that repo's `templates/Build/build.ps1`. Do not edit it; replace it with the template if the harness warns about drift.
 - Runtime module dependencies go in the manifest's `RequiredModules`. The harness installs each at its latest release unless the entry carries `RequiredVersion`.
-- There is no `Build/harness.psd1`. Add one only for a setting the consumer guide lists.
+- `Build/harness.psd1` sets only `GalleryReadiness = $true`, because PS.YNAB publishes to the PowerShell Gallery: the harness then also checks the manifest's `Tags` and `LicenseUri`. Add other keys only for a setting the consumer guide lists.
 - CI runs on `ubuntu-latest` only. The required check is `validate / validate (ubuntu-latest)`; adding a runner means adding its check to the `protect` ruleset.
 - The `validate` job sets a `min-tests` floor in `.github/workflows/ci.yml`. Derive it as `executed - min(floor(executed * 0.05), 10)`, where `executed` is the JUnit root's `tests` minus `disabled`, read from the run's `Pester Results (ubuntu-latest)` artifact (`gh run download <run-id> --name 'Pester Results (ubuntu-latest)'`) and never predicted (pwsh-module-ci `docs/test-integrity.md`, ADR-0004). Every PR that adds tests raises the floor, and a PR that deletes tests re-derives it. Record the executed count and the arithmetic in the trailing comment.
 

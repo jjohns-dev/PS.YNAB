@@ -12,7 +12,7 @@
     # Major = significant changes, breaking changes or major new features
     # Minor = new functions or features
     # Build = bug fixes and minor updates
-    ModuleVersion        = '0.3.1'
+    ModuleVersion        = '0.3.2'
 
     # Supported PSEditions
     CompatiblePSEditions = @('Core')
@@ -24,7 +24,7 @@
     Author               = 'Justin Johns'
 
     # Copyright statement for this module
-    Copyright            = '(c) 2026 Justin Johns. All rights reserved.'
+    Copyright            = '(c) 2026 Justin Johns. Licensed under the MIT License.'
 
     # Description of the functionality provided by this module
     Description          = 'PowerShell module wrapping the YNAB API, with personal-token and read-only OAuth authentication.'
