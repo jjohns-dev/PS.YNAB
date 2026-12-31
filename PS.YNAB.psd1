@@ -48,6 +48,7 @@
         'Get-YnabPayee'
         'Get-YnabPlan'
         'Get-YnabPlanList'
+        'Get-YnabScheduledTransaction'
         'Get-YnabTransaction'
     )
 
