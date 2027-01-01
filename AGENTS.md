@@ -39,7 +39,7 @@ The build is the shared harness in [`pwsh-module-ci`](https://github.com/jjohns-
 
 ## Working conventions
 
-- Branch off `main` using `<issue-number>-<short-slug>`; no direct commits to `main`.
+- Branch off `main` using `feature/<slug>` for features or `fix/<slug>` for fixes; no direct commits to `main`.
 - One PR per function or per cross-cutting concern.
 - Every function ships with comment-based help (`.SYNOPSIS`/`.DESCRIPTION`/`.PARAMETER`/`.INPUTS`/`.OUTPUTS`/`.EXAMPLE`/`.NOTES`), a `.NOTES Status:` line, and a `Tests/Unit/<Verb-Noun>.tests.ps1`. Exports are added to `FunctionsToExport`.
 - Tests mock `Invoke-YnabRequest` (or `Invoke-RestMethod` inside its own tests) so they never reach the network.

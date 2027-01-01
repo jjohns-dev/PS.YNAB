@@ -48,6 +48,7 @@ Checked against the [API docs](https://api.ynab.com) and the [OpenAPI spec](http
 | `plan_id` accepts `last-used`, and `default` when default plan selection is enabled. | 2026-11-10 |
 | `/plans/{plan_id}` is the primary path. `/budgets/{budget_id}` still works and returns the original response key names. | 2026-11-10 |
 | Deleted items of every type "will only be included in delta requests". | 2026-11-11 |
+| When a split scheduled transaction is changed to a single category, the delta returns the transaction with each removed subtransaction marked `deleted`, observed in the [#34 live check](https://github.com/jjohns-dev/PS.YNAB/issues/34#issuecomment-8269498622). | 2026-12-31 |
 | Category amounts from the categories endpoints are for the current plan month in UTC. | 2026-11-11 |
 | The unit of an account's `debt_interest_rates` map is not documented. | 2026-11-11 |
 
