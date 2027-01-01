@@ -30,6 +30,9 @@ function Get-YnabScheduledTransaction {
     .EXAMPLE
         PS C:\> Get-YnabScheduledTransaction -ScheduledTransactionId '5c4b3a29-1807-4f6e-9d8c-7b6a5f4e3d2c'
         Gets one scheduled transaction from the last-used plan.
+    .EXAMPLE
+        PS C:\> Get-YnabPlanList | Where-Object -Property name -EQ 'Household' | Get-YnabScheduledTransaction
+        Lists the scheduled transactions in the plan named Household. The plan binds to -PlanId from its plan_id property.
     .NOTES
         Status: Beta
         https://api.ynab.com/v1#/Scheduled%20Transactions/getScheduledTransactions
